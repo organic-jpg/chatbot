@@ -5,36 +5,37 @@ kind: Deployment
 
 metadata:
 
- name: chatbot
+  name: chatbot
 
 spec:
 
- replicas: 1
+  replicas: 1
 
- selector:
+  selector:
 
- matchLabels:
-app: chatbot
+    matchLabels:
 
- template:
+      app: chatbot
 
- metadata:
+  template:
 
- labels:
+    metadata:
 
- app: chatbot
+      labels:
 
- spec:
+        app: chatbot
 
- containers:
+    spec:
 
- - name: web
+      containers:
 
- image: {DOCKERHUB_ID}/chatbot:latest
+      - name: web
 
- ports:
+        image: organic3238/chatbot:latest
 
- - containerPort: 5000
+        ports:
+
+        - containerPort: 5000
 
 ---
 
@@ -44,19 +45,19 @@ kind: Service
 
 metadata:
 
- name: chatbot
+  name: chatbot
 
 spec:
 
- type: NodePort
+  type: NodePort
 
- selector:
+  selector:
 
- app: chatbot
+    app: chatbot
 
- ports:
+  ports:
 
- - port: 80
+  - port: 80
 
- targetPort: 5000
+    targetPort: 5000
 
